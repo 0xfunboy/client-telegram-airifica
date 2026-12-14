@@ -19,16 +19,22 @@
 
 ## Overview
 
-`client-telegram-airifica` is the Telegram client used by Airifica runtimes.
+Link a private Telegram chat to [Airifica Web](https://github.com/0xfunboy/airifica-web), review trade proposals and follow your positions from Telegram. The bot uses [client-airifica](https://github.com/0xfunboy/client-airifica) for wallet-linked account data, alerts and activity reporting.
 
-It turns Telegram into a first-class product surface, not a notification appendage:
+## First conversation
 
-- account linking via deep links and one-click codes
-- alerts for Pacifica and Jupiter-linked spot flows
-- Telegram-native action menus
-- positions, history, and account panels
-- proposal rendering and trading controls
-- runtime heartbeat and analytics events back into `client-airifica`
+Open the Telegram link generated in Airifica and start the bot in a private chat. If the link does not complete, send `/link CODE` with the code provided by Airifica. Use `/status` to check which wallet is linked.
+
+| Command | What it shows or changes |
+|---|---|
+| `/account` | Account funds, P&L and the latest trade |
+| `/positions` | Open Pacifica positions |
+| `/history` | Recently executed trades |
+| `/alerts` | Toggles trade alerts for this chat |
+| `/chat` | Toggles conversational replies independently of alerts |
+| `/unlink` | Disconnects this chat from Airifica |
+
+The [Telegram client](src/telegramClient.ts) handles these commands and inline buttons in private chats. Proposal cards use Pacifica controls or a Jupiter handoff depending on the market.
 
 ## Features
 
